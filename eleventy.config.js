@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import markdownIt from "markdown-it";
 import * as yaml from "js-yaml";
+import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 import Image from "@11ty/eleventy-img";
 
 const MAX_WIDTH = 900; // content column width in the design
@@ -95,7 +96,12 @@ export default function (eleventyConfig) {
     return out;
   });
 
+  // Must come after the image transform above: rewrites /links to include the
+  // path prefix when the site is served from a sub-folder (e.g. a GitHub preview).
+  eleventyConfig.addPlugin(EleventyHtmlBasePlugin);
+
   return {
+    pathPrefix: process.env.PATH_PREFIX || "/",
     dir: { input: ".", includes: "_includes", data: "_data", output: "_site" },
     templateFormats: ["md", "njk", "html"],
     markdownTemplateEngine: "njk",

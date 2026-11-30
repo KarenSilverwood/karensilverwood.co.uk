@@ -1,9 +1,9 @@
-@font-face{font-family:"Open Sans";font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/open-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Open Sans";font-weight:400;font-style:italic;font-display:swap;src:url(/assets/fonts/open-sans-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"Open Sans";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/open-sans-latin-700-normal.woff2) format("woff2")}
-@font-face{font-family:"Open Sans";font-weight:700;font-style:italic;font-display:swap;src:url(/assets/fonts/open-sans-latin-700-italic.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:swap;src:url(/assets/fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(/assets/fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/open-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;font-style:italic;font-display:swap;src:url(../fonts/open-sans-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/open-sans-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-style:italic;font-display:swap;src:url(../fonts/open-sans-latin-700-italic.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:400;font-style:normal;font-display:swap;src:url(../fonts/playfair-display-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-weight:700;font-style:normal;font-display:swap;src:url(../fonts/playfair-display-latin-700-normal.woff2) format("woff2")}
 
 :root{
   --bg:#c2d9bf; --text:#000; --accent:#f5808c; --accent-dark:#c8505d; --muted:#5f665e;

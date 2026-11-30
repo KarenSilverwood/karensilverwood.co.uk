@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        id: pages
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -30,6 +32,9 @@ jobs:
           key: images-${{ hashFiles('uploads/**') }}
           restore-keys: images-
       - run: npm run build
+        env:
+          # "" on the custom domain, "/<repo>" on the github.io preview address
+          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
