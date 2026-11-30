@@ -1,0 +1,17 @@
+# Dropdown sections of the main menu, in the order they appear.
+# `order` positions the dropdown among single-link items (Home=10, Contact=70).
+- id: about
+  label: About
+  order: 20
+- id: nutrition
+  label: Nutrition and lifestyle
+  order: 30
+- id: workshops
+  label: Workshops
+  order: 40
+- id: recipes
+  label: Recipes
+  order: 50
+- id: resources
+  label: Resources
+  order: 60

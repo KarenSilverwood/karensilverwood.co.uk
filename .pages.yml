@@ -1,0 +1,149 @@
+# Pages CMS configuration  https://pagescms.org/docs/
+# This file tells the editor at pagescms.org what to show.
+
+settings:
+  commit:
+    templates:
+      create: "Add {filename} (via Pages CMS)"
+      update: "Update {filename} (via Pages CMS)"
+      delete: "Delete {filename} (via Pages CMS)"
+
+media:
+  - name: images
+    label: Photos
+    icon: Image01
+    input: uploads
+    output: /uploads
+    categories: [image]
+    rename: safe
+  - name: documents
+    label: PDFs and documents
+    icon: File01
+    input: uploads
+    output: /uploads
+    categories: [document]
+    rename: safe
+
+content:
+  - name: pages
+    label: Pages
+    icon: News01
+    type: collection
+    path: content/pages
+    subfolders: false
+    exclude: [pages.11tydata.js]
+    filename: "{primary}.md"
+    create:
+      label: Add a new page
+    view:
+      fields: [title, menu, draft]
+      primary: title
+      sort: [title, menu]
+      search: [title]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Page title
+        type: string
+        required: true
+        description: Shown at the top of the page and in the menu.
+      - name: menu
+        label: Where in the menu?
+        type: select
+        default: none
+        description: Choose the menu heading this page belongs under. "Don't show in menu" makes a page that is only reachable by a link.
+        options:
+          values:
+            - { value: none, label: "Don't show in menu" }
+            - { value: about, label: "About (dropdown)" }
+            - { value: nutrition, label: "Nutrition and lifestyle (dropdown)" }
+            - { value: workshops, label: "Workshops (dropdown)" }
+            - { value: recipes, label: "Recipes (dropdown)" }
+            - { value: resources, label: "Resources (dropdown)" }
+            - { value: main, label: "Its own item along the top" }
+      - name: menu_title
+        label: Menu wording (optional)
+        type: string
+        description: Only fill this in if the wording in the menu should differ from the page title.
+      - name: menu_order
+        label: Menu position
+        type: number
+        default: 100
+        description: Lower numbers come first within the dropdown. Leave at 100 to put it at the end.
+      - name: draft
+        label: Hide this page
+        type: boolean
+        default: false
+        description: Tick to keep the page saved but not on the website.
+      - name: hero
+        label: Big banner photo (optional)
+        type: image
+        options: { media: images }
+      - name: hero_alt
+        label: Banner photo description
+        type: string
+        description: Short description for people who can't see the photo.
+      - name: description
+        label: Search engine summary (optional)
+        type: text
+        description: One or two sentences shown in Google results.
+      - name: body
+        label: Page content
+        type: rich-text
+        options:
+          media: images
+          path: uploads
+      - name: downloads
+        label: PDF downloads (optional)
+        type: object
+        list:
+          collapsible:
+            summary: "{title}"
+        description: A tidy list of PDFs shown at the bottom of the page. Each has a title, the PDF and an optional small picture.
+        fields:
+          - name: title
+            label: Title
+            type: string
+          - name: file
+            label: PDF
+            type: file
+            options: { media: documents, extensions: [pdf, docx] }
+          - name: image
+            label: Small picture (optional)
+            type: image
+            options: { media: images }
+      - name: url_path
+        type: string
+        hidden: true
+
+  - name: settings
+    label: Site settings
+    icon: Settings01
+    type: file
+    path: _data/site.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: title
+        label: Site name
+        type: string
+      - name: tagline
+        label: Tagline (under the name)
+        type: string
+      - name: description
+        label: Default search engine summary
+        type: text
+      - name: footer
+        label: Footer text
+        type: string
+        description: "{year} is replaced by the current year."
+      - name: logo
+        type: string
+        hidden: true
+      - name: background
+        type: string
+        hidden: true
+      - name: url
+        type: string
+        hidden: true

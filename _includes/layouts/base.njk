@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title }} &ndash; {{ site.tagline }}{% else %}{{ title }} &ndash; {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:description" content="{{ description or site.description }}">
+  <link rel="preload" href="/assets/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <style>body{background-image:url("{{ site.background }}")}</style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="logo" href="/" rel="home"><img src="{{ site.logo }}" alt="" width="250" height="152"><span class="logo-text"><span class="logo-name">{{ site.title }}</span><span class="logo-tag">{{ site.tagline }}</span></span></a>
+    <nav class="main-nav" aria-label="Main menu">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu" class="menu">
+        {%- for item in collections.menu %}
+        {%- if item.children.length %}
+        <li class="has-children">
+          <a href="#" class="group-link" aria-haspopup="true" aria-expanded="false">{{ item.label }}</a>
+          <ul class="sub-menu">
+            {%- for c in item.children %}
+            <li><a href="{{ c.url }}"{% if c.url == page.url %} aria-current="page"{% endif %}>{{ c.label }}</a></li>
+            {%- endfor %}
+          </ul>
+        </li>
+        {%- else %}
+        <li><a href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {%- endif %}
+        {%- endfor %}
+      </ul>
+    </nav>
+  </header>
+  {{ content | safe }}
+  <footer class="site-footer"><p>{{ site.footer | replace("{year}", year) }}</p></footer>
+  <script src="/assets/js/menu.js" defer></script>
+</body>
+</html>

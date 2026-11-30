@@ -1,0 +1,20 @@
+---
+layout: layouts/base.njk
+---
+{% if hero %}<div class="hero"><img src="{{ hero }}" alt="{{ hero_alt or '' }}"></div>{% endif %}
+<main id="content" class="page">
+  <h1 class="page-title">{{ title }}</h1>
+  <div class="content">
+    {{ content | safe }}
+    {%- if downloads and downloads.length %}
+    <ul class="downloads">
+      {%- for d in downloads %}
+      <li>
+        {%- if d.image %}<a href="{{ d.file }}"><img src="{{ d.image }}" alt=""></a>{% endif %}
+        <a href="{{ d.file }}">{{ d.title }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</main>
